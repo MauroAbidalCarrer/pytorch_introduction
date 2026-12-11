@@ -211,10 +211,22 @@ example: `x[3, 0, 5, 3]` is the intensity of the pixel of the 4th sample at the 
 example: `y_true[3]` is the class of the fourth sample.
 
 `y_hat` has a shape `[batch_size, n_classes(10, one for each digit)]` represents the probabilities of each sample belonging to a class.  
-example: `softmax(y_hat[3, 2], dim=1)` is the probability of the fourth sample belonging to the thirf class.   
+example: `softmax(y_hat[3, 2], dim=1)` is the probability of the fourth sample belonging to the third class.   
 
 #### Loss
-To complete the forawrd training pass we need the los 
+To complete the forawrd training pass we need to compute the loss of the model.  
+In classification tasks we usually use the cross entropy loss.   
+PyTorch conviniently implements this loss w/ the `torch.nn.CrossEntropy` class.  
 
+```python
+# For whatever reason it's a convention to call the loss computing object "criterion"
+criterion = torch.nn.CrossEntropy()
+```
+The class is a glorified function, we will leave its constructor parameters to default.  
+Now let's compute the loss of a the first batch:
+```python
+loss = citerion(y_hat, y_true)
+print(loss)
+```
 #### Optimizer
 Now that we have a data set, a way to iterate over it and process it
