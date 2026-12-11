@@ -21,7 +21,7 @@ The best python package manager is `uv`, no questions asked.
 Then to install pyTorch simply do in a new directory:
 ```
 uv init 
-uv add torch torch
+uv add torch
 ```
 
 ### Fit the MNIST dataset
@@ -54,8 +54,8 @@ To get the mnist datasets you simply need instantiate [torchvision.datasets.MNIS
 import torchvision
 
 
-training_dataset = torchvision.datasets.MNIST(root="./artifacts/datasets/cifar10/", train=True, download=True)
-validation_dataset = torchvision.datasets.MNIST(root="./artifacts/datasets/cifar10/", train=False)
+training_dataset = torchvision.datasets.MNIST(root="./artifacts/datasets/mnist/", train=True, download=True)
+validation_dataset = torchvision.datasets.MNIST(root="./artifacts/datasets/mnist/", train=False)
 ```
 This will take care of downloading the dataset if it is not already present.  
 Let's try to visualize a sample of the dataset.  
@@ -124,8 +124,8 @@ my_transfrom = v2.Compose([
 To avoid having to call the transform every time we draw a sample out of the dataset we will pass the transform to the dataset instantiation.  
 *Note that dataset don't necessarely accept transforms in their init.*  
 ```python
-training_dataset = torchvision.datasets.MNIST(root="./artifacts/datasets/cifar10/", train=True, download=True, transform=my_transfrom)
-validation_dataset = torchvision.datasets.MNIST(root="./artifacts/datasets/cifar10/", train=False, transform=my_transfrom)
+training_dataset = torchvision.datasets.MNIST(root="./artifacts/datasets/mnist/", train=True, download=True, transform=my_transfrom)
+validation_dataset = torchvision.datasets.MNIST(root="./artifacts/datasets/mnist/", train=False, transform=my_transfrom)
 ```
 Great, now we will use the DataLoader to iterate over batches of samples during our training loop.   
 The `DataLoader` constructor has a long signature but the only params that we really care about are:  
