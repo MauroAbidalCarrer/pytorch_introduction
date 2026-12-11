@@ -106,15 +106,26 @@ Now let's visualize it w/ plotly express:
 uv add plotly
 ```python
 import plotly.express as px
-px.imshow(img).shaoe()
+px.imshow(img).show()
 ```
 You should see something like this pop up in your browser:
-![first_mnist_sample_plt](miscellaneous/first_mnist_sample_plt.png)
+![first_mnist_sample_plt](miscellaneous/first_mnist_sample_plt.png)  
+
+We will also need to "standard normalize"(substract the mean then divide by std) the samples.
+To do so we can use the transform `Normalize`.  
+We could call them one after the other but eventually we will have a lot of transforms and this method would get out of hand.  
+To call them all at once we can wrap them in yet another transform called `Compose`.  
+```python
+my_transfrom = v2.Compose([
+  v2.ToTensor(),
+  v2.Normalize((0.1307,), (0.3081,)), # Mean and std of the mnist dataset
+])
+```
 To avoid having to call the transform every time we draw a sample out of the dataset we will pass the transform to the dataset instantiation.  
 *Note that dataset don't necessarely accept transforms in their init.*  
 ```python
-training_dataset = torchvision.datasets.MNIST(root="./artifacts/datasets/cifar10/", train=True, download=True, transform=v2.ToTensor())
-validation_dataset = torchvision.datasets.MNIST(root="./artifacts/datasets/cifar10/", train=False, transform=v2.ToTensor())
+training_dataset = torchvision.datasets.MNIST(root="./artifacts/datasets/cifar10/", train=True, download=True, transform=my_transfrom)
+validation_dataset = torchvision.datasets.MNIST(root="./artifacts/datasets/cifar10/", train=False, transform=my_transfrom)
 ```
 Great, now we will use the DataLoader to iterate over batches of samples during our training loop.   
 The `DataLoader` constructor has a long signature but the only params that we really care about are:  
